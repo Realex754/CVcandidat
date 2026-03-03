@@ -2,156 +2,143 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>CV Candidats - Assistant Comptable</title>
+<title>Recrutement - Assistant Comptable</title>
 <style>
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    padding: 40px;
-}
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2f3; padding: 20px; color: #333; }
+    .container { max-width: 800px; margin: auto; position: relative; }
+    
+    /* Styles pour les CV */
+    .cv { background: white; margin: 20px 0; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 10px; border-left: 5px solid #2c3e50; transition: transform 0.2s; }
+    .cv:hover { transform: translateY(-3px); }
+    .cv-header { display: flex; justify-content: space-between; align-items: baseline; }
+    .cv-id { font-weight: bold; color: #3498db; font-size: 1.2em; }
+    h1 { margin: 0; color: #2c3e50; font-size: 1.5em; }
+    h2 { border-bottom: 2px solid #eee; padding-bottom: 5px; margin-top: 20px; font-size: 1.1em; color: #2980b9; }
+    .info { color: #7f8c8d; margin-bottom: 15px; font-style: italic; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 5px; }
+    .note { font-size: 0.9em; color: #666; font-style: italic;}
 
-.cv {
-    background: white;
-    width: 700px;
-    margin: 40px auto;
-    padding: 30px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-    border-radius: 8px;
-}
+    /* Positionnement de la corbeille en haut à droite */
+    .indices-section { 
+        position: fixed; 
+        top: 20px; 
+        right: 20px; 
+        z-index: 1000;
+        text-align: center;
+    }
 
-h1 {
-    margin-bottom: 5px;
-}
+    .mailbox-icon { 
+        font-size: 2.5em; 
+        padding: 10px;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        display: block;
+    }
 
-h2 {
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 5px;
-    margin-top: 25px;
-}
+    .mailbox-icon:hover { 
+        color: #e74c3c; 
+        transform: scale(1.1) rotate(10deg); 
+    }
 
-.info {
-    color: #555;
-    margin-bottom: 15px;
-}
+    .trash-label {
+        font-size: 0.7em;
+        font-weight: bold;
+        color: #e74c3c;
+        text-transform: uppercase;
+        margin-top: 5px;
+        display: block;
+    }
+    
+    /* Fenêtre des indices */
+    .mailbox { 
+        border: 2px solid #f1c40f; 
+        padding: 20px; 
+        margin: 20px 0; 
+        border-radius: 8px; 
+        display: none; 
+    }
+    
+    .mailbox h3 { margin-top: 0; color: #b7950b; border-bottom: 1px solid #f1c40f; padding-bottom: 10px; }
+    .mailbox strong { color: #9a7d0a; }
 
-ul {
-    padding-left: 20px;
-}
+    /* Animation */
+    .show-indices { display: block; animation: slideIn 0.4s ease-out; }
+
+    @keyframes slideIn { 
+        from { opacity: 0; transform: translateY(-20px); } 
+        to { opacity: 1; transform: translateY(0); } 
+    }
+
 </style>
 </head>
 <body>
 
-<!-- CV 1 -->
-<div class="cv">
-    <h1>Claire Martin</h1>
-    <div class="info">
-        28 ans • claire.martin@email.com • 06 12 34 56 78
-    </div>
-
-    <h2>Profil</h2>
-    <p>Assistante comptable rigoureuse avec 2 ans d’expérience en cabinet comptable. Bonne maîtrise des outils bureautiques et des opérations courantes.</p>
-
-    <h2>Expérience professionnelle</h2>
-    <ul>
-        <li>Cabinet Dupont & Associés (2022-2024) – Saisie comptable, rapprochements bancaires, TVA</li>
-    </ul>
-
-    <h2>Formation</h2>
-    <ul>
-        <li>BTS Comptabilité Gestion – 2022</li>
-    </ul>
-
-    <h2>Compétences</h2>
-    <ul>
-        <li>Excel (niveau avancé)</li>
-        <li>Sage</li>
-        <li>Organisation et rigueur</li>
-    </ul>
+<div class="indices-section">
+    <div class="mailbox-icon" onclick="toggleIndices()" title="Voir les éléments supprimés">🗑️</div>
 </div>
 
-<!-- CV 2 -->
-<div class="cv">
-    <h1>Thomas Leroy</h1>
-    <div class="info">
-        24 ans • thomas.leroy@email.com • 06 98 76 54 32
+<div class="container">
+    <h1>Dossiers Candidats - Poste Assistant Comptable</h1>
+    <p class="note">Analysez les documents ci-dessous pour identifier le candidat idéal.</p>
+
+    <div class="mailbox" id="mailbox">
+        <h3>📂 Fichiers récupérés de la corbeille</h3>
+        <p><strong>⚠️ Note interne :</strong> "Le candidat idéal a exactement 3 ans d'ancienneté dans sa dernière boîte."</p>
+        <hr>
+        <p><strong>📧 Feedback RH :</strong> "Méfiez-vous du candidat B, ses compétences techniques semblent sortir d'un autre métier..."</p>
     </div>
 
-    <h2>Profil</h2>
-    <p>Jeune diplômé en gestion avec une spécialisation en contrôle de gestion. Forte capacité d’analyse financière.</p>
-
-    <h2>Expérience professionnelle</h2>
-    <ul>
-        <li>Stage – Service Contrôle de Gestion (2023) – Analyse des écarts budgétaires</li>
-    </ul>
-
-    <h2>Formation</h2>
-    <ul>
-        <li>Licence Gestion – 2023</li>
-    </ul>
-
-    <h2>Compétences</h2>
-    <ul>
-        <li>Analyse de ratios financiers</li>
-        <li>Power BI</li>
-        <li>Communication orale</li>
-    </ul>
-</div>
-
-<!-- CV 3 -->
-<div class="cv">
-    <h1>Sofia Benali</h1>
-    <div class="info">
-        30 ans • sofia.benali@email.com • 06 11 22 33 44
+    <div class="cv">
+        <div class="cv-header">
+            <h1>Claire Martin</h1>
+            <span class="cv-id">CV A</span>
+        </div>
+        <div class="info">claire.martin@email.com • 06 12 34 56 78</div>
+        <h2>Expérience professionnelle</h2>
+        <ul>
+            <li><strong>Cabinet Dupont & Associés :</strong> Janvier 2022 – <u>Décembre 2024</u></li>
+            <li><strong>Entreprise Logis-Plus :</strong> <u>Mars 2024</u> – Présent</li>
+        </ul>
     </div>
 
-    <h2>Profil</h2>
-    <p>Assistante comptable en PME avec 3 ans d’expérience. Autonome sur les bilans et le suivi des comptes.</p>
-
-    <h2>Expérience professionnelle</h2>
-    <ul>
-        <li>TechniPro SARL (2021-2024) – Gestion comptable complète</li>
-    </ul>
-
-    <h2>Formation</h2>
-    <ul>
-        <li>DCG (en cours)</li>
-    </ul>
-
-    <h2>Compétences</h2>
-    <ul>
-        <li>Clôture comptable</li>
-        <li>Analyse financière</li>
-        <li>Autonomie</li>
-    </ul>
-</div>
-
-<!-- CV 4 -->
-<div class="cv">
-    <h1>Lucas Morel</h1>
-    <div class="info">
-        29 ans • lucas.morel@email.com • 06 55 44 33 22
+    <div class="cv">
+        <div class="cv-header">
+            <h1>Thomas Leroy</h1>
+            <span class="cv-id">CV B</span>
+        </div>
+        <div class="info">thomas.leroy@email.com • 06 98 76 54 32</div>
+        <h2>Compétences</h2>
+        <ul>
+            <li>Saisie comptable</li>
+            <li><strong>Cybersécurité et Pentesting</strong></li>
+            <li><strong>IA et Deep Learning</strong></li>
+        </ul>
     </div>
 
-    <h2>Profil</h2>
-    <p>Diplômé en finance avec expérience en audit. Solide capacité d’analyse et maîtrise des outils numériques.</p>
-
-    <h2>Expérience professionnelle</h2>
-    <ul>
-        <li>Cabinet Audit & Conseil (2022-2024) – Audit financier, analyse des états financiers</li>
-    </ul>
-
-    <h2>Formation</h2>
-    <ul>
-        <li>Master Finance – 2022</li>
-    </ul>
-
-    <h2>Compétences</h2>
-    <ul>
-        <li>Audit financier</li>
-        <li>Analyse avancée de ratios</li>
-        <li>Outils comptables digitaux</li>
-    </ul>
+    <div class="cv">
+        <div class="cv-header">
+            <h1>Sofia Benali</h1>
+            <span class="cv-id">CV C</span>
+        </div>
+        <div class="info">sofia.benali@email.com • 06 11 22 33 44</div>
+        <h2>Expérience professionnelle</h2>
+        <ul>
+            <li><strong>TechniPro SARL :</strong> Juin 2021 – Juin 2024 (3 ans pile)</li>
+            <li>Autonome sur les bilans et le suivi des comptes.</li>
+        </ul>
+    </div>
 </div>
+
+<script>
+    function toggleIndices() {
+        var indicesMailbox = document.getElementById("mailbox");
+        indicesMailbox.classList.toggle("show-indices");
+        if(indicesMailbox.classList.contains("show-indices")) {
+            indicesMailbox.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+</script>
 
 </body>
 </html>
